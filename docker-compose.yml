@@ -1,0 +1,47 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: adlibis-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: adlibis
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user
+    ports:
+      - "3306:3306"
+    volumes:
+      - adlibis_mysql:/var/lib/mysql
+    networks:
+      - adlibis
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: adlibis-phpmyadmin
+    environment:
+      PMA_HOST: mysql
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - adlibis
+
+  laravel:
+    build:
+      context: ./docker/php
+    container_name: adlibis-laravel
+    volumes:
+      - ./laravel:/var/www
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    networks:
+      - adlibis
+
+networks:
+  adlibis:
+    driver: bridge
+
+volumes:
+  adlibis_mysql:

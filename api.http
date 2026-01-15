@@ -1,0 +1,92 @@
+### Получить все новости
+GET http://localhost:8000/api/v1/news
+Accept: application/json
+
+### Получить новость #1
+GET http://localhost:8000/api/v1/news/1
+Accept: application/json
+
+### Получить все видео посты
+GET http://localhost:8000/api/v1/video-posts
+Accept: application/json
+
+### Создать комментарий к новости
+POST http://localhost:8000/api/v1/comments
+Content-Type: application/json
+
+{
+  "user_id": 1,
+  "commentable_type": "news",
+  "commentable_id": 1,
+  "body": "Это тестовый комментарий к новости"
+}
+
+### Создать новость
+POST http://localhost:8000/api/v1/news
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Новость",
+  "description": "Описание новости"
+}
+
+### Создать видео пост
+POST http://localhost:8000/api/v1/video-posts
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Видео пост",
+  "description": "Описание поста"
+}
+
+### Создать ответ на комментарий
+POST http://localhost:8000/api/v1/comments
+Content-Type: application/json
+
+{
+  "user_id": 2,
+  "commentable_type": "comment",
+  "commentable_id": 1,
+  "body": "Это ответ на комментарий"
+}
+
+### получить комментарий
+GET http://localhost:8000/api/v1/comments/1
+
+
+### Обновить комментарий
+PUT http://localhost:8000/api/v1/comments/1
+Content-Type: application/json
+
+{
+  "body": "Обновленный текст комментария"
+}
+
+### Обновить новость
+PUT http://localhost:8000/api/v1/news/1
+Content-Type: application/json
+
+{
+  "title": "Обновленный текст новости",
+  "description": "Обновленный текст новости"
+}
+
+### Обновить видео пост
+PUT http://localhost:8000/api/v1/video-posts/1
+Content-Type: application/json
+
+{
+  "title": "Обновленный заголовок видео поста",
+  "description": "Обновленное описание видео поста"
+}
+
+### Удалить новость
+DELETE http://localhost:8000/api/v1/news/1
+
+### Удалить видео пост
+DELETE http://localhost:8000/api/v1/video-posts/1
+
+### Удалить комментарий
+DELETE http://localhost:8000/api/v1/comments/1
